@@ -184,6 +184,40 @@ Dotenv::createImmutable(__DIR__)->load();
 SSP::handle();
 ```
 
+## Related tables (joins)
+
+Real CRUDs rarely show a single table. The definition builds the `SELECT` from your
+columns and the `FROM ... JOIN` from `getJoinQuery()`, so you can pull columns from
+related tables. The conventions:
+
+- The main table is aliased **`a`**; each joined table gets its own alias (`b`, `c`, …).
+- `getJoinQuery()` returns only the `FROM ... JOIN ...` part. The library builds the
+  `SELECT` for you from every column's `db_name`.
+- A column coming from a joined table uses that table's alias in `db_name` **and must
+  declare an `as` alias**, so its value lands under its own key in the result row.
+
+```php
+public function getColumns(): array
+{
+    return [
+        ['view_name' => 'Id',     'db_name' => '`a`.`id`',   'field' => 'id',     'format' => 'text'],
+        ['view_name' => 'Name',   'db_name' => '`a`.`name`', 'field' => 'name',   'format' => 'text'],
+        // Column from the joined table: alias `b`, plus an `as` alias.
+        ['view_name' => 'Status', 'db_name' => '`b`.`name`', 'field' => 'status_name', 'as' => 'status_name', 'format' => 'text'],
+    ];
+}
+
+public function getJoinQuery(): string
+{
+    return "FROM `users` AS `a` INNER JOIN `user_status` AS `b` ON (`a`.`user_status_id` = `b`.`id`)";
+}
+```
+
+Use `getExtraCondition()` for a fixed `WHERE` (e.g. `"WHERE `a`.`active` = 'S'"`) that
+applies on top of the DataTables search. A complete, runnable version of this join lives
+in [examples/Definitions/User.php](examples/Definitions/User.php), with its schema in
+[examples/schema.sql](examples/schema.sql).
+
 ## Public API (`DatatableUIBuilder`)
 
 | Method | Returns | Description |

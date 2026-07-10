@@ -181,6 +181,40 @@ Dotenv::createImmutable(__DIR__)->load();
 SSP::handle();
 ```
 
+## Tablas relacionadas (joins)
+
+Un CRUD real rara vez muestra una sola tabla. La definición arma el `SELECT` a partir de
+tus columnas y el `FROM ... JOIN` desde `getJoinQuery()`, así que puedes traer columnas de
+tablas relacionadas. Las convenciones:
+
+- La tabla principal se aliasa **`a`**; cada tabla unida recibe su propio alias (`b`, `c`, …).
+- `getJoinQuery()` devuelve solo la parte `FROM ... JOIN ...`. La librería construye el
+  `SELECT` por ti a partir del `db_name` de cada columna.
+- Una columna que viene de una tabla unida usa el alias de esa tabla en `db_name` **y debe
+  declarar un alias `as`**, para que su valor caiga bajo su propia clave en la fila.
+
+```php
+public function getColumns(): array
+{
+    return [
+        ['view_name' => 'Id',     'db_name' => '`a`.`id`',   'field' => 'id',     'format' => 'text'],
+        ['view_name' => 'Nombre', 'db_name' => '`a`.`name`', 'field' => 'name',   'format' => 'text'],
+        // Columna de la tabla unida: alias `b`, más un alias `as`.
+        ['view_name' => 'Estado', 'db_name' => '`b`.`name`', 'field' => 'status_name', 'as' => 'status_name', 'format' => 'text'],
+    ];
+}
+
+public function getJoinQuery(): string
+{
+    return "FROM `users` AS `a` INNER JOIN `user_status` AS `b` ON (`a`.`user_status_id` = `b`.`id`)";
+}
+```
+
+Usa `getExtraCondition()` para un `WHERE` fijo (p.ej. `"WHERE `a`.`active` = 'S'"`) que
+se aplica encima de la búsqueda de DataTables. Una versión completa y ejecutable de este
+join está en [examples/Definitions/User.php](examples/Definitions/User.php), con su
+esquema en [examples/schema.sql](examples/schema.sql).
+
 ## API pública (`DatatableUIBuilder`)
 
 | Método | Devuelve | Descripción |

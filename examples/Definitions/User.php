@@ -10,6 +10,10 @@ use hstanleycrow\EasyPHPDatatableCRUD\Examples\Buttons\EditButton;
  *
  * The datatable resolves this class from DT_DEFINITIONS_NAMESPACE + ucwords(model),
  * so `new DatatableUIBuilder('user')` loads `...\Examples\Definitions\User`.
+ *
+ * It also shows a related table: `users` is aliased `a` and joined to `user_status`
+ * (alias `b`) in getJoinQuery(). Columns coming from the joined table use `b` in
+ * `db_name` and an `as` alias so the value has its own key in the result row.
  */
 class User
 {
@@ -50,6 +54,13 @@ class User
                 'field' => 'created_at',
                 'format' => 'date',
             ],
+            [
+                'view_name' => 'Status',
+                'db_name' => '`b`.`name`',
+                'field' => 'status_name',
+                'as' => 'status_name',
+                'format' => 'text',
+            ],
         ];
     }
 
@@ -79,7 +90,7 @@ class User
 
     public function getJoinQuery(): string
     {
-        return "FROM `users` AS `a`";
+        return "FROM `users` AS `a` INNER JOIN `user_status` AS `b` ON (`a`.`user_status_id` = `b`.`id`)";
     }
 
     public function getExtraCondition(): string

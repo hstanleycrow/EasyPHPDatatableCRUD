@@ -45,6 +45,10 @@ public function getExtraCondition(): string;   // extra WHERE, or ""
 ```
 
 Column array keys: `view_name`, `db_name`, `field`, `format` (`text|date|datetime|time|money|percentage|...`), optional `as`.
+Joins: the main table is aliased `a`; joined tables get `b`, `c`, … `getJoinQuery()` returns
+only `FROM ... JOIN ...` (the lib builds the `SELECT`). A column from a joined table uses
+that alias in `db_name` and MUST declare an `as` alias, e.g.
+`['view_name'=>'Status','db_name'=>'`b`.`name`','field'=>'status_name','as'=>'status_name','format'=>'text']`.
 Button array keys: `button_id`, `view_name`, `db_name`, `field`, `path`, `buttonText`, optional `buttonClass`.
 
 ## API — `DatatableUIBuilder`

@@ -46,6 +46,10 @@ public function getExtraCondition(): string;   // WHERE extra, o ""
 ```
 
 Claves del array de columna: `view_name`, `db_name`, `field`, `format` (`text|date|datetime|time|money|percentage|...`), opcional `as`.
+Joins: la tabla principal se aliasa `a`; las unidas reciben `b`, `c`, … `getJoinQuery()`
+devuelve solo `FROM ... JOIN ...` (la lib arma el `SELECT`). Una columna de una tabla unida
+usa ese alias en `db_name` y DEBE declarar un alias `as`, p.ej.
+`['view_name'=>'Estado','db_name'=>'`b`.`name`','field'=>'status_name','as'=>'status_name','format'=>'text']`.
 Claves del array de botón: `button_id`, `view_name`, `db_name`, `field`, `path`, `buttonText`, opcional `buttonClass`.
 
 ## API — `DatatableUIBuilder`
