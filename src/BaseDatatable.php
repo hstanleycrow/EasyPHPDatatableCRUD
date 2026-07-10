@@ -34,6 +34,11 @@ class BaseDatatable
     {
         return $this->datatableClient->autoLoadJsResources();
     }
+    public function setAjaxUrl(string $ajaxUrl): self
+    {
+        $this->datatableClient->setAjaxUrl($ajaxUrl);
+        return $this;
+    }
     public function setTableId(string $tableId): self
     {
         $this->datatableClient->setTableId($tableId);

@@ -37,6 +37,11 @@ class DatatableClient implements DatatableInterface
     {
         return $this->datatable->autoLoadJsResources();
     }
+    public function setAjaxUrl(string $ajaxUrl): self
+    {
+        $this->datatable->setAjaxUrl($ajaxUrl);
+        return $this;
+    }
     public function setTableId(string $tableId): self
     {
         $this->datatable->setTableId($tableId);

@@ -7,6 +7,7 @@ interface DatatableInterface
     public function autoLoadDatatableJS(): string;
     public function autoLoadCssResources(): string;
     public function autoLoadJsResources(): string;
+    public function setAjaxUrl(string $ajaxUrl): self;
     public function addCssClass(string $class): self;
     public function setTableId(string $tableId): self;
     public function setDTLanguage(string $language): self;
