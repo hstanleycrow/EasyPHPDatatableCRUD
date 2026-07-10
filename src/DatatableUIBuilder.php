@@ -26,11 +26,11 @@ class DatatableUIBuilder extends BaseDatatable
         $this->buttonsToRender = array_merge($this->buttonsToRender, $buttonsToRender);
         return $this;
     }
-    public function disableButton(string $button): self
+    /*public function disableButton(string $button): self
     {
         $this->buttonsToRender[$button] = false;
         return $this;
-    }
+    }*/
     public function setAddButtonClass(string $class): self
     {
         $this->buttonsClasses->setAddButtonClass($class);

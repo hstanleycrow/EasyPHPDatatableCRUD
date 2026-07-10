@@ -1,12 +1,21 @@
-vendor
+# Dependencies (libraries do not commit the lock file)
+/vendor/
+/composer.lock
+
+# Environment
 .env
-composer.lock
-index.php
-/src/helpers.php
-examples.php
-manual_test.php
-prepros.config
-dbconfig.php
-DatatableDefinitions/
-Components/
-test.http
+
+# Tooling caches
+/.phpunit.cache/
+
+# Local development scaffolding (superseded by examples/)
+/index.php
+/examples.php
+/manual_test.php
+/dbconfig.php
+/prepros.config
+/test.http
+/DatatablesDefinitions/
+/Components/
+/helpers/
+commit-message.txt
