@@ -228,6 +228,7 @@ in [examples/Definitions/User.php](examples/Definitions/User.php), with its sche
 | `addCssClass(string $class)` | `self` | Appends a CSS class to the table. |
 | `setDTLanguage(string $language)` | `self` | `en`, `es` or `es-MX`. |
 | `setDTRowsPerPage(int $rowsPerPage = 25)` | `self` | Default page size. |
+| `setDefaultOrder(int $column, string $dir = 'asc')` | `self` | Initial sort. `$column` is a 0-based index over the rendered columns; if not called, DataTables applies its own default. |
 | `setFramework(string $framework)` | `void` | `bootstrap3\|bootstrap4\|bootstrap5\|bulma\|foundation\|jquery\|semantic`. |
 | `changeButtonsToRender(array $buttonsToRender = [])` | `self` | Toggle the built-in add button, e.g. `['add' => false]`. |
 | `setAddButtonClass(string $class)` | `self` | Swap the class used to render the add button. |

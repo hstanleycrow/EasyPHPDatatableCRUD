@@ -54,6 +54,11 @@ class BaseDatatable
         $this->datatableClient->setDTRowsPerPage($rowsPerPage);
         return $this;
     }
+    public function setDefaultOrder(int $column, string $dir = 'asc'): self
+    {
+        $this->datatableClient->setDefaultOrder($column, $dir);
+        return $this;
+    }
     public function setFramework(string $framework): void
     {
         $this->datatableClient->setFramework($framework);

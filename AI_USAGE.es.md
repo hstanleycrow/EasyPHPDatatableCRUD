@@ -61,6 +61,7 @@ setTableId(string $tableId): self
 addCssClass(string $class): self
 setDTLanguage(string $language): self       // 'en' | 'es' | 'es-MX'
 setDTRowsPerPage(int $rowsPerPage = 25): self
+setDefaultOrder(int $column, string $dir = 'asc'): self   // $column es índice base 0 sobre las columnas renderizadas; las columnas de botones van después de las de datos
 setFramework(string $framework): void       // bootstrap3|bootstrap4|bootstrap5|bulma|foundation|jquery|semantic
 changeButtonsToRender(array $buttonsToRender = []): self   // p.ej. ['add' => false]
 setAddButtonClass(string $class): self

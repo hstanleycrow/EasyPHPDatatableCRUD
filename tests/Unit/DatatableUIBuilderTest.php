@@ -47,4 +47,15 @@ class DatatableUIBuilderTest extends TestCase
 
         (new DatatableUIBuilder('user'))->autoLoadDatatableJS();
     }
+
+    public function testSetDefaultOrderIsFluentAndReachesGeneratedJs(): void
+    {
+        $builder = new DatatableUIBuilder('user');
+
+        $this->assertSame($builder, $builder->setDefaultOrder(2, 'desc'));
+
+        $js = $builder->setAjaxUrl('datatables.php')->autoLoadDatatableJS();
+
+        $this->assertStringContainsString('order: [[2, "desc"]]', $js);
+    }
 }

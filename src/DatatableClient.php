@@ -57,6 +57,11 @@ class DatatableClient implements DatatableInterface
         $this->datatable->setDTRowsPerPage($rowsPerPage);
         return $this;
     }
+    public function setDefaultOrder(int $column, string $dir = 'asc'): self
+    {
+        $this->datatable->setDefaultOrder($column, $dir);
+        return $this;
+    }
     public function setFramework(string $framework): void
     {
         $this->datatable->setFramework($framework);

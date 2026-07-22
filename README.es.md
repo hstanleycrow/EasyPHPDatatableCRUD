@@ -225,6 +225,7 @@ esquema en [examples/schema.sql](examples/schema.sql).
 | `addCssClass(string $class)` | `self` | Agrega una clase CSS a la tabla. |
 | `setDTLanguage(string $language)` | `self` | `en`, `es` o `es-MX`. |
 | `setDTRowsPerPage(int $rowsPerPage = 25)` | `self` | Tamaño de página por defecto. |
+| `setDefaultOrder(int $column, string $dir = 'asc')` | `self` | Orden inicial. `$column` es un índice base 0 sobre las columnas renderizadas; si no se llama, DataTables aplica su propio default. |
 | `setFramework(string $framework)` | `void` | `bootstrap3\|bootstrap4\|bootstrap5\|bulma\|foundation\|jquery\|semantic`. |
 | `changeButtonsToRender(array $buttonsToRender = [])` | `self` | Activa/desactiva el botón add integrado, p.ej. `['add' => false]`. |
 | `setAddButtonClass(string $class)` | `self` | Cambia la clase usada para renderizar el botón add. |
